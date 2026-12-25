@@ -1,21 +1,21 @@
 # HV ("H Vigil") Wiki
 
-HV (`.hlv`) is a security-hardened userspace dialect of the **H** programming language. It keeps H's syntax, compile-time `nil` safety, LLVM and C11 backends, and `@[nogc]` memory model, then wraps application code in a kernel-partitioned Broker and Target runtime.
+HV (`.hlv`) is a security-hardened userspace dialect of the **H** programming language. It keeps H's syntax, compile-time `nil` safety, native LLVM and C11 codegen (`--backend=llvm|c11`), and `@[nogc]` memory model, then wraps application code in a kernel-partitioned Broker and Target runtime.
 
-The compiler binary is `hvc`. It is self-hosted in H (`.hln`) and builds on the H toolchain (`hlc`). The current specification and compiler version is `0.0.1`.
+The compiler binary is `hvc`. It is self-hosted in H (`.hln`) and builds on the H toolchain (`hlc`). The current specification is Draft `v0.0.1` and the compiler version is `0.0.4`.
 
 ## Documentation Map
 
 | Page | What it covers |
 | :--- | :--- |
-| [Getting Started](Getting-Started) | Installing `hvc`, building from source, CLI commands, and build flags |
+| [Getting Started](Getting-Started) | Installing `hvc`, building `libhv_runtime.a` and `hvc` from source, CLI commands (`--format=json`, `--attest`), and env vars |
 | [HV vs H](HV-vs-H) | Differences between `.hln` and `.hlv` and when to use each |
-| [Dual-Plane and Sandbox](Dual-Plane-and-Sandbox) | `_hv_entry` boot steps, OS isolation matrix, and binary-safe I/O helpers |
-| [Provenance and Intents](Provenance-and-Intents) | `Origin` lattice, `pc_bits`, `res_bits`, `with_intent`, DCA, staged commits, and transitive FFI checks |
-| [HVBC and Policy Engine](HVBC-and-Policy-Engine) | `meta` blocks, loop-free bytecode, `@[nogc]` verifier rules, ABI layouts, cadence telemetry, and `CausalAuth` |
+| [Dual-Plane and Sandbox](Dual-Plane-and-Sandbox) | `_hv_entry` boot steps, default-deny Linux `seccomp-bpf` allowlist, OS isolation matrix, `Fs.stat`/`Fs.list_dir`, and binary-safe I/O helpers |
+| [Provenance and Intents](Provenance-and-Intents) | `Origin` lattice, `pc_bits`, `res_bits`, `with_intent`, Broker-authoritative `DcaEdge.flags`, 32-slot staged CoW + read-your-own-writes, `HV_LEDGER_OUT`, and transitive FFI checks |
+| [HVBC and Policy Engine](HVBC-and-Policy-Engine) | `meta` blocks, loop-free bytecode, `@[nogc]` verifier rules, exact ABI layouts, cadence telemetry, and `CausalAuth` |
 | [Host-Worker Mode](Host-Worker-Mode) | Spawning isolated HV workers from plain-H multi-threaded or GPU hosts and building `--worker-entry` libraries |
-| [Using hllibs](Using-hllibs) | Importing `hllibs` packages with `-I`, pure-H vs ambient I/O vs `extern "C"`, and `--allow-trusted-ffi` |
-| [Benchmarks](Benchmarks) | Synthetic 20-benchmark comparison against C, H, and V, plus dual-plane boot latency |
+| [Using hllibs](Using-hllibs) | Importing `hllibs` packages (32 total) with `-I`, pure-H vs ambient I/O vs `extern "C"`, and `--allow-trusted-ffi` |
+| [Benchmarks](Benchmarks) | Synthetic 20-benchmark `0.0.4` 14-language run (`0.996x` vs C, `89.6 ms` compile) and `0.0.1` dual-plane boot latency |
 
 ## Project Links
 
