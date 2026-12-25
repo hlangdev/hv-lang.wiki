@@ -7,6 +7,7 @@
 ### Architecture
 
 - [Dual-Plane and Sandbox](Dual-Plane-and-Sandbox)
+- [Hybrid Guest VM](Hybrid-Guest-VM)
 - [Provenance and Intents](Provenance-and-Intents)
 - [HVBC and Policy Engine](HVBC-and-Policy-Engine)
 - [Host-Worker Mode](Host-Worker-Mode)
